@@ -1,0 +1,15 @@
+[
+    {
+        "title": "SQL Injection",
+        "platform": "PORTSWIGGER",
+        "badges": [
+            "Union-based SQLI",
+            "Boolean-based SQLI",
+            "Time-based SQLI",
+            "Error-based SQLI",
+            "OAST SQLI",
+            "XML/JSON SQLI"
+        ],
+        "link": "https://portswigger.net/web-security/learning-paths/sql-injection"
+    }
+]

@@ -2216,3 +2216,67 @@ html {
         /* Más grande para que sea fácil de tocar */
     }
 }
+
+/* ========================================== */
+/* TOGGLE MÁQUINAS / LABORATORIOS             */
+/* ========================================== */
+.filters-container.hidden {
+    display: none;
+}
+
+.view-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--cyan);
+    background: none;
+    border: none;
+    border-bottom: 2px dashed rgba(0, 229, 255, 0.4);
+    cursor: pointer;
+    transition: border-color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.view-toggle:hover,
+.view-toggle:focus-visible {
+    border-bottom-color: var(--cyan);
+    text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+}
+
+.view-toggle-icon {
+    width: 0.6em;
+    height: 0.6em;
+    flex-shrink: 0;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.view-toggle.is-labs .view-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.machines-track.view-enter .machine-card {
+    animation: viewCardEnter 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.machines-track.view-enter .machine-card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.machines-track.view-enter .machine-card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+@keyframes viewCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .view-toggle-icon {
+        transition: none;
+    }
+}

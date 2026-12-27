@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import '../styles/style.css';
 import machinesData from '../data/machines.json';
+import labsData from '../data/labs.json';
 import pdfIcon from '../assets/pdf-icon.svg';
 import translateIcon from '../assets/translate.png';
 import pythonIcon from '../assets/pythonlogo.png';
@@ -289,7 +290,18 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
             <div class="section-header">
                 <div>
                     <p class="terminal-path" data-i18n="path_achievements">~/my/recent/achievements</p>
-                    <h2 data-i18n="title_machines">Machines Completed</h2>
+                    <h2 class="view-title">
+                        <button type="button" id="view-toggle" class="view-toggle" aria-label="Show labs">
+                            <span id="view-word">Machines</span>
+                            <svg class="view-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 3l4 4-4 4"></path>
+                                <path d="M21 7H7"></path>
+                                <path d="M7 21l-4-4 4-4"></path>
+                                <path d="M3 17h14"></path>
+                            </svg>
+                        </button>
+                        <span id="view-suffix">Completed</span>
+                    </h2>
                 </div>
                 <div class="total-count">
                     <span class="text-muted" id="machines-counter">Total: 0 machines</span>
@@ -297,7 +309,7 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 </div>
             </div>
 
-            <div class="filters-container">
+            <div class="filters-container" id="filters-container">
                 <div class="filter-group">
                     <label for="filter-difficulty" data-i18n="filter_diff">Difficulty:</label>
                     <select id="filter-difficulty" class="custom-select">
@@ -421,10 +433,12 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
     <!-- Machines data injected server-side, read by the inline script below (keeps the
          script `is:inline` so no processed-script dev URL is generated). -->
     <script type="application/json" id="machines-data" is:inline set:html={JSON.stringify(machinesData).replace(/</g, '\\u003c')}></script>
+    <script type="application/json" id="labs-data" is:inline set:html={JSON.stringify(labsData).replace(/</g, '\\u003c')}></script>
 
     <script is:inline type="module">
         import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
         const machinesData = JSON.parse(document.getElementById('machines-data').textContent);
+        const labsData = JSON.parse(document.getElementById('labs-data').textContent);
 
         // Termina el patrón de carga no bloqueante de la fuente (antes hecho con
         // onload="this.media='all'" inline, movido acá para permitir un CSP sin 'unsafe-inline').
@@ -469,7 +483,8 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 hero_subtitle: 'I work as a <strong>DevSecOps Analyst</strong> at Accenture and I\'m a 4th-year IT student at <a href="https://uade.edu.ar/" target="_blank" rel="noopener" class="underline-link">UADE</a>, with a strong focus on offensive security. I\'ve delivered a full <strong>security audit</strong> for a real e-commerce client (39 findings, scored with CVSS 3.1), and I hunt bugs on HackerOne and YesWeHack. I practice constantly on <a href="https://app.hackthebox.com" target="_blank" rel="noopener" class="underline-link">HackTheBox</a>, chaining vulnerabilities from enumeration to exploitation. My English is C1 level, so I\'m comfortable on international teams and I can write clear, detailed reports.',
                 hero_subtitle_bullets: '<li><span class="bullet-mark">&gt;</span> DevSecOps Analyst at Accenture &amp; 4th-year IT student at UADE, focused on Web Pentesting &amp; Red Teaming</li><li><span class="bullet-mark">&gt;</span> Currently delivering real security audits on web platforms</li><li><span class="bullet-mark">&gt;</span> Active bug bounty hunter on HackerOne &amp; YesWeHack. Constant practice on HackTheBox</li><li><span class="bullet-mark">&gt;</span> C1 level of English, resulting in clear technical reports</li>',
                 stat_tools: "Offensive Security Tooling", path_achievements: "~/my/recent/achievements",
-                title_machines: "Machines Completed", filter_diff: "Difficulty:", filter_os: "Operating System:",
+                word_machines: "Machines", suffix_machines: "Completed", word_labs: "Labs", suffix_labs: "Completed", show_machines: "Show machines", show_labs: "Show labs",
+                count_labs_one: "Total: {count} learning path", count_labs: "Total: {count} learning paths", filter_diff: "Difficulty:", filter_os: "Operating System:",
                 opt_all: "All", opt_all_os: "All", opt_easy: "Easy", opt_medium: "Medium", opt_hard: "Hard", opt_insane: "Insane", opt_other: "Other",
                 no_results: "No machines found matching the selected filters.",
                 path_certs: "~/education/certifications", title_certs: "Certifications",
@@ -498,7 +513,8 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 hero_subtitle: 'Trabajo como <strong>Analista de DevSecOps</strong> en Accenture y soy estudiante de 4to año de IT en la <a href="https://uade.edu.ar/" target="_blank" rel="noopener" class="underline-link">UADE</a>, con foco fuerte en seguridad ofensiva. Realicé una <strong>auditoría de seguridad</strong> completa para un cliente real de e-commerce (39 hallazgos, evaluados con CVSS 3.1), y hago bug bounty en HackerOne y YesWeHack. Practico constantemente en <a href="https://app.hackthebox.com" target="_blank" rel="noopener" class="underline-link">HackTheBox</a>, encadenando vulnerabilidades desde la enumeración hasta la explotación. Mi inglés es nivel C1, por lo que me manejo bien en equipos internacionales y puedo escribir informes claros y detallados.',
                 hero_subtitle_bullets: '<li><span class="bullet-mark">&gt;</span> Analista de DevSecOps en Accenture y estudiante de 4to año de IT en la UADE, enfocado en Web Pentesting y Red Teaming</li><li><span class="bullet-mark">&gt;</span> Actualmente realizando auditorías de seguridad reales en plataformas web</li><li><span class="bullet-mark">&gt;</span> Cazador de bugs activo en HackerOne y YesWeHack. Práctica constante en HackTheBox</li><li><span class="bullet-mark">&gt;</span> Nivel de inglés C1, lo que resulta en informes técnicos claros</li>',
                 stat_tools: "Herramientas Ofensivas", path_achievements: "~/mis/logros/recientes",
-                title_machines: "Máquinas Completadas", filter_diff: "Dificultad:", filter_os: "Sistema Operativo:",
+                word_machines: "Máquinas", suffix_machines: "Completadas", word_labs: "Laboratorios", suffix_labs: "Completados", show_machines: "Ver máquinas", show_labs: "Ver laboratorios",
+                count_labs_one: "Total: {count} learning path", count_labs: "Total: {count} learning paths", filter_diff: "Dificultad:", filter_os: "Sistema Operativo:",
                 opt_all: "Todas", opt_all_os: "Todos", opt_easy: "Fácil", opt_medium: "Medio", opt_hard: "Difícil", opt_insane: "Insane", opt_other: "Otro",
                 no_results: "No se encontraron máquinas con los filtros seleccionados.",
                 path_certs: "~/educación/certificaciones", title_certs: "Certificaciones",
@@ -1089,6 +1105,14 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
             const noResultsMsg = document.getElementById("no-results-msg");
             const machinesPagination = document.getElementById("machines-pagination");
 
+            const viewToggle = document.getElementById("view-toggle");
+            const viewWord = document.getElementById("view-word");
+            const viewSuffix = document.getElementById("view-suffix");
+            const filtersContainer = document.getElementById("filters-container");
+
+            // El carrusel es compartido: "currentFilteredMachines" contiene las cards
+            // de la vista activa (máquinas filtradas o laboratorios).
+            let activeView = "machines";
             let currentFilteredMachines = [...machinesData];
             let currentIndex = 0;
             let cardsPerView = getCardsPerView();
@@ -1100,7 +1124,14 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
             }
 
             function renderMachines() {
-                counterText.textContent = translations[currentLang].count_text.replace('{count}', currentFilteredMachines.length);
+                const texts = translations[currentLang];
+                const isLabs = activeView === "labs";
+                const total = currentFilteredMachines.length;
+                const countTemplate = !isLabs ? texts.count_text : (total === 1 ? texts.count_labs_one : texts.count_labs);
+                counterText.textContent = countTemplate.replace('{count}', total);
+                viewWord.textContent = texts[`word_${activeView}`];
+                viewSuffix.textContent = texts[`suffix_${activeView}`];
+                viewToggle.setAttribute("aria-label", isLabs ? texts.show_machines : texts.show_labs);
                 if (currentFilteredMachines.length === 0) {
                     track.innerHTML = "";
                     noResultsMsg.classList.remove("hidden");
@@ -1115,13 +1146,16 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 // OPTIMIZACIÓN: Batch DOM updates construyendo el HTML en un string
                 let htmlString = "";
                 currentFilteredMachines.forEach(machine => {
-                    const diffClass = escapeHtml(machine.difficulty.toLowerCase());
+                    // Los laboratorios no tienen dificultad.
+                    const difficultyHTML = machine.difficulty
+                        ? `<span class="difficulty ${escapeHtml(machine.difficulty.toLowerCase())}">${escapeHtml(machine.difficulty)}</span>`
+                        : "";
                     const badgesHTML = machine.badges.map(b => `<span class="badge">${escapeHtml(b)}</span>`).join("");
                     htmlString += `
                         <div class="machine-card">
                             <div class="card-header">
                                 <span class="platform">${escapeHtml(machine.platform)}</span>
-                                <span class="difficulty ${diffClass}">${escapeHtml(machine.difficulty)}</span>
+                                ${difficultyHTML}
                             </div>
                             <h3>${escapeHtml(machine.title)}</h3>
                             <div class="badges">${badgesHTML}</div>
@@ -1143,6 +1177,56 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 currentIndex = 0; 
                 renderMachines();
             }
+
+            // --- Toggle máquinas / laboratorios ---
+            const SCRAMBLE_CHARS = "!<>-_\\/[]{}=+*^?#01";
+            const SCRAMBLE_MS = 500;
+            let scrambleFrame = null;
+
+            // Efecto "decrypt": las letras se van resolviendo de izquierda a derecha.
+            function scrambleText(element, text) {
+                cancelAnimationFrame(scrambleFrame);
+                const start = performance.now();
+                const step = (now) => {
+                    const progress = Math.min((now - start) / SCRAMBLE_MS, 1);
+                    const solved = Math.floor(progress * text.length);
+                    element.textContent = text.slice(0, solved) + Array.from(text.slice(solved), () =>
+                        SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+                    ).join("");
+                    if (progress < 1) scrambleFrame = requestAnimationFrame(step);
+                };
+                scrambleFrame = requestAnimationFrame(step);
+            }
+
+            function toggleView() {
+                activeView = activeView === "machines" ? "labs" : "machines";
+                const isLabs = activeView === "labs";
+                filtersContainer.classList.toggle("hidden", isLabs);
+                viewToggle.classList.toggle("is-labs", isLabs);
+
+                // Sin transición: la vista nueva arranca en la primera card, sin "rebobinar".
+                track.style.transition = "none";
+                if (isLabs) {
+                    currentFilteredMachines = [...labsData];
+                    currentIndex = 0;
+                    renderMachines();
+                } else {
+                    applyFilters();
+                }
+                void track.offsetWidth;
+                track.style.transition = "";
+
+                if (reduceMotion) return;
+                scrambleText(viewWord, translations[currentLang][`word_${activeView}`]);
+                track.classList.remove("view-enter");
+                void track.offsetWidth; // reinicia la animación de entrada
+                track.classList.add("view-enter");
+            }
+
+            viewToggle.addEventListener("click", () => {
+                notifyUserInteraction();
+                toggleView();
+            });
 
             function updateCarousel() {
                 cardsPerView = getCardsPerView();
