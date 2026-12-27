@@ -310,25 +310,34 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
             </div>
 
             <div class="filters-container" id="filters-container">
-                <div class="filter-group">
-                    <label for="filter-difficulty" data-i18n="filter_diff">Difficulty:</label>
-                    <select id="filter-difficulty" class="custom-select">
-                        <option value="ALL" data-i18n="opt_all">All</option>
-                        <option value="EASY" data-i18n="opt_easy">Easy</option>
-                        <option value="MEDIUM" data-i18n="opt_medium">Medium</option>
-                        <option value="HARD" data-i18n="opt_hard">Hard</option>
-                        <option value="INSANE" data-i18n="opt_insane">Insane</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <label for="filter-os" data-i18n="filter_os">Operating System:</label>
-                    <select id="filter-os" class="custom-select">
-                        <option value="ALL" data-i18n="opt_all_os">All</option>
-                        <option value="Windows">Windows</option>
-                        <option value="Linux">Linux</option>
-                        <option value="Other" data-i18n="opt_other">Other</option>
-                    </select>
-                </div>
+                <fieldset class="filter-group">
+                    <legend data-i18n="filter_diff">Difficulty</legend>
+                    <div class="chip-row">
+                        <input type="radio" class="chip-input" name="filter-difficulty" id="filter-difficulty-all" value="ALL" checked>
+                        <label class="chip" for="filter-difficulty-all"><span data-i18n="opt_all">All</span><span class="chip-count"></span></label>
+                        <input type="radio" class="chip-input" name="filter-difficulty" id="filter-difficulty-easy" value="EASY">
+                        <label class="chip chip-easy" for="filter-difficulty-easy"><span data-i18n="opt_easy">Easy</span><span class="chip-count"></span></label>
+                        <input type="radio" class="chip-input" name="filter-difficulty" id="filter-difficulty-medium" value="MEDIUM">
+                        <label class="chip chip-medium" for="filter-difficulty-medium"><span data-i18n="opt_medium">Medium</span><span class="chip-count"></span></label>
+                        <input type="radio" class="chip-input" name="filter-difficulty" id="filter-difficulty-hard" value="HARD">
+                        <label class="chip chip-hard" for="filter-difficulty-hard"><span data-i18n="opt_hard">Hard</span><span class="chip-count"></span></label>
+                        <input type="radio" class="chip-input" name="filter-difficulty" id="filter-difficulty-insane" value="INSANE">
+                        <label class="chip chip-insane" for="filter-difficulty-insane"><span data-i18n="opt_insane">Insane</span><span class="chip-count"></span></label>
+                    </div>
+                </fieldset>
+                <fieldset class="filter-group">
+                    <legend data-i18n="filter_os">Operating System</legend>
+                    <div class="chip-row">
+                        <input type="radio" class="chip-input" name="filter-os" id="filter-os-all" value="ALL" checked>
+                        <label class="chip" for="filter-os-all"><span data-i18n="opt_all_os">All</span><span class="chip-count"></span></label>
+                        <input type="radio" class="chip-input" name="filter-os" id="filter-os-windows" value="Windows">
+                        <label class="chip" for="filter-os-windows"><span>Windows</span><span class="chip-count"></span></label>
+                        <input type="radio" class="chip-input" name="filter-os" id="filter-os-linux" value="Linux">
+                        <label class="chip" for="filter-os-linux"><span>Linux</span><span class="chip-count"></span></label>
+                        <input type="radio" class="chip-input" name="filter-os" id="filter-os-other" value="Other">
+                        <label class="chip" for="filter-os-other"><span data-i18n="opt_other">Other</span><span class="chip-count"></span></label>
+                    </div>
+                </fieldset>
             </div>
 
             <div class="carousel-wrapper">
@@ -484,7 +493,7 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 hero_subtitle_bullets: '<li><span class="bullet-mark">&gt;</span> DevSecOps Analyst at Accenture &amp; 4th-year IT student at UADE, focused on Web Pentesting &amp; Red Teaming</li><li><span class="bullet-mark">&gt;</span> Currently delivering real security audits on web platforms</li><li><span class="bullet-mark">&gt;</span> Active bug bounty hunter on HackerOne &amp; YesWeHack. Constant practice on HackTheBox</li><li><span class="bullet-mark">&gt;</span> C1 level of English, resulting in clear technical reports</li>',
                 stat_tools: "Offensive Security Tooling", path_achievements: "~/my/recent/achievements",
                 word_machines: "Machines", suffix_machines: "Completed", word_labs: "Labs", suffix_labs: "Completed", show_machines: "Show machines", show_labs: "Show labs",
-                count_labs_one: "Total: {count} learning path", count_labs: "Total: {count} learning paths", filter_diff: "Difficulty:", filter_os: "Operating System:",
+                count_labs_one: "Total: {count} learning path", count_labs: "Total: {count} learning paths", filter_diff: "Difficulty", filter_os: "Operating System",
                 opt_all: "All", opt_all_os: "All", opt_easy: "Easy", opt_medium: "Medium", opt_hard: "Hard", opt_insane: "Insane", opt_other: "Other",
                 no_results: "No machines found matching the selected filters.",
                 path_certs: "~/education/certifications", title_certs: "Certifications",
@@ -514,7 +523,7 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 hero_subtitle_bullets: '<li><span class="bullet-mark">&gt;</span> Analista de DevSecOps en Accenture y estudiante de 4to año de IT en la UADE, enfocado en Web Pentesting y Red Teaming</li><li><span class="bullet-mark">&gt;</span> Actualmente realizando auditorías de seguridad reales en plataformas web</li><li><span class="bullet-mark">&gt;</span> Cazador de bugs activo en HackerOne y YesWeHack. Práctica constante en HackTheBox</li><li><span class="bullet-mark">&gt;</span> Nivel de inglés C1, lo que resulta en informes técnicos claros</li>',
                 stat_tools: "Herramientas Ofensivas", path_achievements: "~/mis/logros/recientes",
                 word_machines: "Máquinas", suffix_machines: "Completadas", word_labs: "Laboratorios", suffix_labs: "Completados", show_machines: "Ver máquinas", show_labs: "Ver laboratorios",
-                count_labs_one: "Total: {count} learning path", count_labs: "Total: {count} learning paths", filter_diff: "Dificultad:", filter_os: "Sistema Operativo:",
+                count_labs_one: "Total: {count} learning path", count_labs: "Total: {count} learning paths", filter_diff: "Dificultad", filter_os: "Sistema Operativo",
                 opt_all: "Todas", opt_all_os: "Todos", opt_easy: "Fácil", opt_medium: "Medio", opt_hard: "Difícil", opt_insane: "Insane", opt_other: "Otro",
                 no_results: "No se encontraron máquinas con los filtros seleccionados.",
                 path_certs: "~/educación/certificaciones", title_certs: "Certificaciones",
@@ -1099,8 +1108,6 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
             const trackViewport = document.getElementById("carousel-track-container");
             const btnPrev = document.getElementById("carousel-prev");
             const btnNext = document.getElementById("carousel-next");
-            const filterDiff = document.getElementById("filter-difficulty");
-            const filterOS = document.getElementById("filter-os");
             const counterText = document.getElementById("machines-counter");
             const noResultsMsg = document.getElementById("no-results-msg");
             const machinesPagination = document.getElementById("machines-pagination");
@@ -1167,14 +1174,37 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 updateCarousel();
             }
 
+            function getFilters() {
+                const checked = (name) => filtersContainer.querySelector(`input[name="${name}"]:checked`).value;
+                return { difficulty: checked("filter-difficulty"), os: checked("filter-os") };
+            }
+
+            function matches(value, selected) {
+                return selected === "ALL" || value === selected;
+            }
+
+            // Cada chip muestra cuántas máquinas quedarían al elegirlo, respetando
+            // el filtro del otro grupo. Los chips sin resultados se deshabilitan.
+            function updateChipCounts() {
+                const { difficulty, os } = getFilters();
+                filtersContainer.querySelectorAll(".chip-input").forEach((input) => {
+                    const isDifficulty = input.name === "filter-difficulty";
+                    const count = machinesData.filter(m => isDifficulty
+                        ? matches(m.difficulty, input.value) && matches(m.os, os)
+                        : matches(m.os, input.value) && matches(m.difficulty, difficulty)
+                    ).length;
+                    input.disabled = count === 0 && !input.checked && input.value !== "ALL";
+                    input.nextElementSibling.querySelector(".chip-count").textContent = count;
+                });
+            }
+
             function applyFilters() {
-                const diffValue = filterDiff.value;
-                const osValue = filterOS.value;
-                currentFilteredMachines = machinesData.filter(m => 
-                    (diffValue === "ALL" || m.difficulty === diffValue) && 
-                    (osValue === "ALL" || m.os === osValue)
+                const { difficulty, os } = getFilters();
+                currentFilteredMachines = machinesData.filter(m =>
+                    matches(m.difficulty, difficulty) && matches(m.os, os)
                 );
                 currentIndex = 0; 
+                updateChipCounts();
                 renderMachines();
             }
 
@@ -1334,8 +1364,7 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 paginationCircle.style.transform = `translateX(${paginationViewport.offsetLeft + localSlot * slotStep}px)`;
             }
 
-            filterDiff.addEventListener("change", applyFilters);
-            filterOS.addEventListener("change", applyFilters);
+            filtersContainer.addEventListener("change", applyFilters);
 
             btnNext.addEventListener("click", () => {
                 if (currentIndex < currentFilteredMachines.length - cardsPerView) {
@@ -1539,7 +1568,9 @@ const ogImageUrl = new URL(mainLogo.src, siteUrl).href;
                 }, 150);
             });
 
-            renderMachines();
+            // applyFilters y no solo render: el navegador puede restaurar el chip
+            // elegido al volver atrás.
+            applyFilters();
             if (getCardsPerView() === 1) setupMachDrag();
 
             // ==========================================

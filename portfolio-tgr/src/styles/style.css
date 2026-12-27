@@ -686,41 +686,135 @@ h1 {
 /* --- FILTROS --- */
 .filters-container {
     display: flex;
-    gap: 2rem;
+    flex-wrap: wrap;
+    gap: 1.25rem 3rem;
     margin-bottom: 2rem;
-    padding: 1.5rem;
+    padding: 1.25rem 1.5rem;
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
-    border-radius: 8px;
+    border-radius: 12px;
 }
 
 .filter-group {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+    border: none;
+    min-width: 0;
 }
 
-.filter-group label {
-    font-size: 0.9rem;
-    font-weight: 600;
+.filter-group legend {
+    margin-bottom: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--text-muted);
 }
 
-.custom-select {
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    border: 1px solid #333;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: border-color 0.2s;
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
-.custom-select:hover,
-.custom-select:focus-visible {
-    border-color: var(--cyan);
+/* El radio queda invisible pero enfocable: teclado y lectores de pantalla
+   funcionan igual que con un control nativo. */
+.chip-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chip {
+    --chip-color: var(--cyan);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: var(--bg-color);
+    border: 1px solid #2a2a2a;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s, box-shadow 0.3s, transform 0.15s;
+}
+
+.chip-easy {
+    --chip-color: var(--easy);
+}
+
+.chip-medium {
+    --chip-color: var(--medium);
+}
+
+.chip-hard {
+    --chip-color: var(--hard);
+}
+
+.chip-insane {
+    --chip-color: #a855f7;
+}
+
+/* Punto de color solo en los chips de dificultad */
+.chip-easy::before,
+.chip-medium::before,
+.chip-hard::before,
+.chip-insane::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--chip-color);
+}
+
+.chip-count {
+    min-width: 1.4rem;
+    padding: 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.4rem;
+    text-align: center;
+    background-color: #1a1a1a;
+    border-radius: 999px;
+}
+
+@media (hover: hover) {
+    .chip-input:enabled + .chip:hover {
+        color: var(--text-main);
+        border-color: var(--chip-color);
+        transform: translateY(-2px);
+    }
+}
+
+.chip-input:enabled + .chip:active {
+    transform: scale(0.95);
+}
+
+.chip-input:checked + .chip {
+    color: var(--text-main);
+    border-color: color-mix(in srgb, var(--chip-color) 60%, transparent);
+    background-color: color-mix(in srgb, var(--chip-color) 10%, var(--bg-color));
+    box-shadow: 0 0 8px color-mix(in srgb, var(--chip-color) 12%, transparent);
+}
+
+.chip-input:checked + .chip .chip-count {
+    color: var(--bg-color);
+    background-color: color-mix(in srgb, var(--chip-color) 75%, var(--bg-color));
+}
+
+.chip-input:focus-visible + .chip {
+    outline: 2px solid var(--chip-color);
+    outline-offset: 2px;
+}
+
+.chip-input:disabled + .chip {
+    opacity: 0.35;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chip {
+        transition: none;
+    }
 }
 
 /* --- CARRUSEL --- */
@@ -1872,12 +1966,6 @@ html {
         font-family: var(--font-mono);
         font-weight: 700;
         flex-shrink: 0;
-    }
-
-    .filters-container {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
     }
 
     .machine-card {
